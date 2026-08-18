@@ -1,0 +1,28 @@
+model: kimi-for-coding
+label:
+  zh_Hans: K2.7 Coding
+  en_US: K2.7 Coding
+model_type: llm
+features:
+  - agent-thought
+  - vision
+  - tool-call
+  - multi-tool-call
+  - stream-tool-call
+model_properties:
+  mode: chat
+  context_size: 262144
+parameter_rules:
+  - name: temperature
+    use_template: temperature
+    default: 1.0
+  - name: top_p
+    use_template: top_p
+    default: 0.95
+  - name: max_tokens
+    use_template: max_tokens
+    default: 16384
+    min: 1
+    max: 262144
+  - name: response_format
+    use_template: response_format

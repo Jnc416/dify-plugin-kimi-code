@@ -1,0 +1,35 @@
+author: jinc
+created_at: '2026-08-18T00:00:00+08:00'
+description:
+  en_US: Kimi Code (kimi.com/code) models via the Kimi Code OpenAI-compatible endpoint.
+  zh_Hans: Kimi Code（kimi.com/code 编程助手）模型，走 Kimi Code 官方 OpenAI 兼容接口。
+icon: icon_small.png
+label:
+  en_US: Kimi Code
+  zh_Hans: Kimi Code
+meta:
+  arch:
+  - amd64
+  - arm64
+  runner:
+    entrypoint: main
+    language: python
+    version: '3.12'
+  version: 0.0.1
+name: kimi_code
+plugins:
+  models:
+  - provider/kimi_code.yaml
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: true
+      llm: true
+      moderation: false
+      rerank: false
+      speech2text: false
+      text_embedding: false
+      tts: false
+type: plugin
+version: 0.1.0

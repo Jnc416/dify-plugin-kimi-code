@@ -1,0 +1,44 @@
+background: '#FFFFFF'
+configurate_methods:
+- predefined-model
+description:
+  en_US: Kimi Code models provided by kimi.com/code (Kimi Code membership), via the
+    official OpenAI-compatible endpoint https://api.kimi.com/coding/v1.
+  zh_Hans: Kimi Code（kimi.com/code 编程助手）提供的模型，通过官方 OpenAI 兼容接口
+    https://api.kimi.com/coding/v1 调用。
+extra:
+  python:
+    model_sources:
+    - models/llm/llm.py
+    provider_source: provider/kimi_code.py
+help:
+  title:
+    en_US: Get your API Key from Kimi Code
+    zh_Hans: 从 Kimi Code 获取 API Key
+  url:
+    en_US: https://www.kimi.com/code
+icon_large:
+  en_US: icon_large.png
+icon_small:
+  en_US: icon_small.png
+label:
+  en_US: Kimi Code
+  zh_Hans: Kimi Code
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+    - models/llm/*.yaml
+provider: kimi_code
+provider_credential_schema:
+  credential_form_schemas:
+  - label:
+      en_US: API Key
+    placeholder:
+      en_US: Enter your Kimi Code API Key (sk-kimi-...)
+      zh_Hans: 在此输入您的 Kimi Code API Key（sk-kimi-...）
+    required: true
+    type: secret-input
+    variable: api_key
+supported_model_types:
+- llm
