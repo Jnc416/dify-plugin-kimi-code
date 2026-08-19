@@ -1,7 +1,7 @@
 model: kimi-for-coding-highspeed
 label:
-  zh_Hans: K2.7 Coding 高速版
-  en_US: K2.7 Coding Highspeed
+  zh_Hans: Kimi For Coding Highspeed
+  en_US: Kimi For Coding Highspeed
 model_type: llm
 features:
   - agent-thought

@@ -13,7 +13,7 @@
 | 模型 | 说明 | 上下文 |
 |---|---|---|
 | `kimi-for-coding` | K2.7 Coding | 262144 |
-| `kimi-for-coding-highspeed` | K2.7 Coding 高速版 | 262144 |
+| `kimi-for-coding-highspeed` | Kimi For Coding Highspeed | 262144 |
 | `k3` | Kimi K3 | 262144 |
 | `k3-256k` | Kimi K3 长上下文版 | 262144 |
 
