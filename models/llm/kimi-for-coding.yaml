@@ -1,7 +1,7 @@
 model: kimi-for-coding
 label:
-  zh_Hans: K2.7 Coding
-  en_US: K2.7 Coding
+  zh_Hans: Kimi K2.7 Code
+  en_US: Kimi K2.7 Code
 model_type: llm
 features:
   - agent-thought
