@@ -19,12 +19,31 @@
 
 ## 安装
 
-1. 下载 Release 中的 `kimi-code.difypkg`
+1. 下载 Release 中的 `kimi-code.difypkg`（**已用第三方密钥签名**，对应的公钥在 [`keys/kimi_code.public.pem`](keys/kimi_code.public.pem)）
 2. Dify → **插件 → 安装插件 → 本地安装包** → 上传
 3. **设置 → 模型供应商 → Kimi Code** → 填入 API Key（`sk-kimi-...`，在 [kimi.com/code](https://www.kimi.com/code) 获取）
 4. 保存后选择模型即可使用
 
-> 自托管 Dify 安装本插件需将 `.env` 中 `FORCE_VERIFYING_SIGNATURE` 设为 `false`（本地插件未签名）。
+### 关于插件签名校验
+
+自托管 Dify 默认开启 `FORCE_VERIFYING_SIGNATURE=true`，未签名或签名不受信任的 `.difypkg` 会被拒绝（提示"第三方签名无效 / bad signature"）。两种方式二选一：
+
+**方式 A（推荐）：信任本插件的签名公钥**
+
+1. 把 [`keys/kimi_code.public.pem`](keys/kimi_code.public.pem) 复制到 `docker/volumes/plugin_daemon/public_keys/` 目录（不存在则创建）
+2. 在 `docker/.env` 中设置：
+
+   ```env
+   FORCE_VERIFYING_SIGNATURE=true
+   THIRD_PARTY_SIGNATURE_VERIFICATION_ENABLED=true
+   THIRD_PARTY_SIGNATURE_VERIFICATION_PUBLIC_KEYS=/app/storage/public_keys/kimi_code.public.pem
+   ```
+
+3. `docker compose restart plugin_daemon`
+
+**方式 B（简单）：关闭强制签名校验**
+
+在 `docker/.env` 中设置 `FORCE_VERIFYING_SIGNATURE=false`，然后 `docker compose restart plugin_daemon`。
 
 ## 开发
 
@@ -34,11 +53,20 @@
 - `_clean_messages()` 中剔除空 system 消息
 - 凭证校验直接对 coding 网关发起测试请求
 
-重新打包：
+重新打包并签名：
 
 ```bash
-cd kimi-code && zip -r -D ../kimi-code.difypkg . -x "*.pyc" -x "*__pycache__*"
+# 打包（生成未签名的 kimi-code.difypkg）
+cd kimi-code && zip -r -D ../kimi-code.difypkg . -x "*.pyc" -x "*__pycache__*" -x "scripts/*" -x "keys/*"
+
+# 签名（需要私钥，公钥已随仓库发布在 keys/ 下）
+python3 scripts/sign.py sign ../kimi-code.difypkg -k /path/to/kimi_code.private.pem -c community
+
+# 验签
+python3 scripts/sign.py verify ../kimi-code.signed.difypkg -k keys/kimi_code.public.pem
 ```
+
+> 签名算法与 dify-plugin-daemon 官方完全一致（逐文件 SHA-256 拼接 + 时间戳，RSA-4096 PKCS#1 v1.5 签名写入 zip comment，`.verification.dify.json` 作为最后一个条目打入包内），也可使用官方 CLI `dify-plugin-daemon signature sign -p <私钥> -c community <包路径>` 完成同样的签名。
 
 ## 许可
 
